@@ -26,7 +26,8 @@ RUN echo 'deb http://mirrors.kernel.org/deepin/beige beige main commercial commu
     gnupg \
     unzip \
     # VSCodium
-    jq
+    jq \
+    cmake
 
 # set python3 as default
 RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1 && \

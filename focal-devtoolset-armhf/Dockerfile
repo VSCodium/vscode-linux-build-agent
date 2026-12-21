@@ -35,7 +35,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   gnupg \
   unzip \
   # VSCodium
-  jq
+  jq \
+  cmake
 
 # Set python3 as default
 RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1
