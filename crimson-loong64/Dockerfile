@@ -17,9 +17,9 @@ RUN apt-get update
 # (25.01.01.20) and :loong64 (25.01.01.21) in the crimson index. Pin both
 # architectures to a matching pair from the pool and hold them.
 RUN curl -fL -o /tmp/linux-libc-dev_amd64.deb \
-    https://community-packages.deepin.com/beige/pool/main/l/linux-upstream/linux-libc-dev_25.01.01.05_amd64.deb && \
+    https://community-packages.deepin.com/beige/pool/main/l/linux-upstream/linux-libc-dev_25.01.00.33_amd64.deb && \
   curl -fL -o /tmp/linux-libc-dev_loong64.deb \
-    https://community-packages.deepin.com/beige/pool/main/l/linux-upstream/linux-libc-dev_25.01.01.05_loong64.deb && \
+    https://community-packages.deepin.com/beige/pool/main/l/linux-upstream/linux-libc-dev_25.01.00.33_loong64.deb && \
   dpkg -i --force-overwrite /tmp/linux-libc-dev_amd64.deb /tmp/linux-libc-dev_loong64.deb && \
   apt-mark hold linux-libc-dev && \
   rm /tmp/linux-libc-dev_*.deb

@@ -4,7 +4,7 @@ FROM ${REPO}:${TAG}
 
 ARG NODE_VERSION="24.15.0"
 
-RUN apk add g++ python3 make git bash curl perl pkgconfig libsecret-dev krb5-dev jq
+RUN apk add g++ python3 make git bash curl perl pkgconfig libsecret-dev krb5-dev jq cmake
 
 # setup nodejs repo
 RUN curl -L -O https://unofficial-builds.nodejs.org/download/release/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64-musl.tar.gz && \
