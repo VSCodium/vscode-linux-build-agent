@@ -43,7 +43,5 @@ RUN curl -L -O https://unofficial-builds.nodejs.org/download/release/v${NODE_VER
 # install node-gyp
 RUN npm install -g node-gyp
 
-RUN gh --version
-
 RUN mkdir -p /root/vscode
 WORKDIR /root/vscode
