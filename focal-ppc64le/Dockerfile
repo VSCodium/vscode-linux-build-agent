@@ -46,6 +46,14 @@ RUN apt-get update && apt-get install -y nodejs
 RUN npm install -g npm@10
 RUN npm install -g node-gyp
 
+
+# Install GH
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/githubcli-archive-keyring.gpg
+RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+RUN sudo apt-get update && sudo apt-get install -y gh
+
+RUN gh --version
+
 ENV AS=/usr/bin/powerpc64le-linux-gnu-as \
   AR=/usr/bin/powerpc64le-linux-gnu-ar \
   CC=/usr/bin/powerpc64le-linux-gnu-gcc-10 \

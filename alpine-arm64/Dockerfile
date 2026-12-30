@@ -5,7 +5,10 @@ FROM arm64v8/${REPO}:${TAG}
 RUN apk add nodejs npm g++ python3 make git bash curl perl pkgconfig libsecret-dev krb5-dev \
   # VSCodium
   jq \
-  cmake
+  cmake \
+  github-cli
+
+RUN gh --version
 
 RUN mkdir -p /root/vscode
 WORKDIR /root/vscode

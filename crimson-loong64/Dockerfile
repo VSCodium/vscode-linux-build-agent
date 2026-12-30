@@ -62,9 +62,15 @@ RUN curl -LO https://download.docker.com/linux/static/stable/x86_64/docker-${DOC
   tar -xzvf docker-${DOCKER_CE_VERSION}.tgz && \
   mv docker/* /usr/bin/
 
+# Install GH
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/githubcli-archive-keyring.gpg
+RUN echo "deb [arch=amd64,i386,loong64 signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list > /dev/null
+RUN apt-get update && sudo apt-get install -y gh
+
 # Check compiler toolchain
 RUN gcc --version && \
-  g++ --version
+  g++ --version && \
+  gh --version
 
 # Disable user so it can run on GH (VSCodium)
 # USER builduser
